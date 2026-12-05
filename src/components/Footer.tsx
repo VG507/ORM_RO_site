@@ -15,7 +15,6 @@ export const Footer: React.FC = () => {
       { label: 'Каталог профессий', href: '#professions' },
     ],
     growth: [
-      { label: 'Компетенции и навыки', href: '#skills' },
       { label: 'Истории успеха', href: '#stories' },
       { label: 'Тест выбора траектории', href: '#selector' },
       { label: 'Частые вопросы (FAQ)', href: '#faq' },

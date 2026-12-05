@@ -8,6 +8,25 @@ import {
   StickerPill,
 } from './decorations/DecorativeSVGs';
 
+const heroCards = [
+  {
+    image: 'hero-specialist.png',
+    color: '#062985',
+    alt: 'Специалист по работе с молодёжью Ростовской области',
+    badge: 'Лидер молодёжной политики',
+    title: '«От идеи — к признанию региона»',
+    caption: 'Молодёжная сфера — пространство, где инициатива превращается в реальную карьеру.',
+  },
+  {
+    image: 'event-photo.png',
+    color: '#9B49DC',
+    alt: 'Участники молодёжного мероприятия',
+    badge: 'Молодёжное сообщество',
+    title: '«Вместе с командой»',
+    caption: 'На встречах можно найти единомышленников и собрать команду для своего проекта.',
+  },
+];
+
 export const HeroSection: React.FC = () => {
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -110,56 +129,56 @@ export const HeroSection: React.FC = () => {
           {/* Right Column: Editorial Visual Card */}
           <div className="lg:col-span-5 relative flex justify-center w-full mt-4 lg:mt-0">
             {/* Visual Frame */}
-            <div className="relative w-full max-w-xs sm:max-w-md">
-              {/* Backing decorative colored card */}
-              <div className="absolute inset-0 bg-[#9B49DC] rounded-3xl rotate-2 sm:rotate-3 translate-x-2 sm:translate-x-3 translate-y-2 sm:translate-y-3 border-2 border-[#C4E538]" />
+            <div className="hero-stack relative isolate grid w-full max-w-xs sm:max-w-md">
+              {heroCards.map((card) => (
+                <div key={card.image} className="hero-paper relative col-start-1 row-start-1">
+                  <div className="relative rounded-3xl border-3 border-[#C4E538] overflow-hidden shadow-2xl p-2.5 sm:p-3" style={{ backgroundColor: card.color }}>
+                    <div className="relative h-72 sm:h-96 md:h-[420px] rounded-2xl overflow-hidden bg-neutral-900">
+                      <img
+                        src={`${import.meta.env.BASE_URL}assets/${card.image}`}
+                        alt={card.alt}
+                        className="w-full h-full object-cover object-center"
+                        loading="eager"
+                      />
+                      {/* Inner Gradient */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#062985] via-transparent to-transparent opacity-80" />
 
-              {/* Main Photo Card */}
-              <div className="relative bg-[#062985] rounded-3xl border-3 border-[#C4E538] overflow-hidden shadow-2xl p-2.5 sm:p-3">
-                <div className="relative h-72 sm:h-96 md:h-[420px] rounded-2xl overflow-hidden bg-neutral-900">
-                  <img
-                    src={`${import.meta.env.BASE_URL}assets/hero-specialist.png`}
-                    alt="Специалист по работе с молодёжью Ростовской области"
-                    className="w-full h-full object-cover object-center"
-                    loading="eager"
-                  />
-                  {/* Inner Gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#062985] via-transparent to-transparent opacity-80" />
+                      {/* Corner Badge */}
+                      <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+                        <span className="px-2.5 sm:px-3 py-1 bg-[#062985]/90 border border-[#C4E538] text-[#C4E538] font-condensed font-bold text-[10px] sm:text-xs uppercase rounded-lg shadow-md flex items-center gap-1.5">
+                          <Sparkles className="w-3 h-3 text-[#C4E538]" />
+                          {card.badge}
+                        </span>
+                      </div>
 
-                  {/* Corner Badge */}
-                  <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
-                    <span className="px-2.5 sm:px-3 py-1 bg-[#062985]/90 border border-[#C4E538] text-[#C4E538] font-condensed font-bold text-[10px] sm:text-xs uppercase rounded-lg shadow-md flex items-center gap-1.5">
-                      <Sparkles className="w-3 h-3 text-[#C4E538]" />
-                      Лидер молодёжной политики
-                    </span>
-                  </div>
-
-                  {/* Bottom Card Annotation */}
-                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 bg-[#062985]/90 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-white/20">
-                    <div className="flex items-center justify-between mb-0.5 sm:mb-1">
-                      <span className="text-xs sm:text-sm font-hand text-[#C4E538] font-bold">
-                        «От идеи — к признанию региона»
-                      </span>
-                      <Award className="w-3.5 h-3.5 text-[#51C3DD]" />
+                      {/* Bottom Card Annotation */}
+                      <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 bg-[#062985]/90 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-white/20">
+                        <div className="flex items-center justify-between mb-0.5 sm:mb-1">
+                          <span className="text-xs sm:text-sm font-hand text-[#C4E538] font-bold">
+                            {card.title}
+                          </span>
+                          <Award className="w-3.5 h-3.5 text-[#51C3DD]" />
+                        </div>
+                        <p className="text-[11px] sm:text-xs text-white/90">
+                          {card.caption}
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-[11px] sm:text-xs text-white/90">
-                      Молодёжная сфера — пространство, где инициатива превращается в реальную карьеру.
-                    </p>
+                  </div>
+
+                  {/* Floating Neo-Brutalist Sticker (visible on sm+) */}
+                  <div className="absolute -bottom-5 -left-4 sm:-bottom-6 sm:-left-6 z-20 hidden sm:block">
+                    <div className="bg-[#C4E538] text-[#062985] px-3.5 py-2 rounded-2xl border-2 border-[#062985] shadow-[3px_3px_0px_#062985] -rotate-6">
+                      <span className="font-display font-extrabold text-[11px] uppercase block">
+                        ТВОЁ БУДУЩЕЕ
+                      </span>
+                      <span className="font-hand text-xs font-bold block text-[#062985]">
+                        начинается на Дону ⚡
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Floating Neo-Brutalist Sticker (visible on sm+) */}
-              <div className="absolute -bottom-5 -left-4 sm:-bottom-6 sm:-left-6 z-20 hidden sm:block">
-                <div className="bg-[#C4E538] text-[#062985] px-3.5 py-2 rounded-2xl border-2 border-[#062985] shadow-[3px_3px_0px_#062985] -rotate-6">
-                  <span className="font-display font-extrabold text-[11px] uppercase block">
-                    ТВОЁ БУДУЩЕЕ
-                  </span>
-                  <span className="font-hand text-xs font-bold block text-[#062985]">
-                    начинается на Дону ⚡
-                  </span>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>

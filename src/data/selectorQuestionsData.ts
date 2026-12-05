@@ -88,7 +88,7 @@ export const selectorQuestionsData: SelectorQuestion[] = [
         text: 'Был волонтёром, участвовал в студенческих советах или форумах',
         directionTag: 'stage-2',
         recommendedRoleId: 'specialist-orm',
-        description: 'Рекомендуемая ступень: Этап 02 «Профессиональный вход».'
+        description: 'Рекомендуемая ступень: Этап 02 «Точка входа в профессию».'
       },
       {
         id: 'opt-3-experienced',
@@ -100,9 +100,9 @@ export const selectorQuestionsData: SelectorQuestion[] = [
       {
         id: 'opt-3-manager',
         text: 'Руковожу коллективом, пространством или направлением в организации',
-        directionTag: 'stage-4',
+        directionTag: 'stage-5',
         recommendedRoleId: 'director-youth-center',
-        description: 'Рекомендуемая ступень: Этап 04 «Руководство центром».'
+        description: 'Рекомендуемая ступень: Этап 04 «Экспертиза и менторство».'
       }
     ]
   }

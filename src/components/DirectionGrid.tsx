@@ -163,7 +163,7 @@ export const DirectionGrid: React.FC = () => {
             <div className="p-4 rounded-2xl bg-[#F4F6FB] border-2 border-[#062985]/20 mb-6">
               <h4 className="font-display font-bold text-xs uppercase text-[#062985] tracking-wider mb-2 flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#9B49DC]" />
-                Ключевые проекты и форматы на Дону
+                Ключевые структуры на Дону
               </h4>
               <ul className="space-y-2">
                 {activeModalDirection.keyProjects.map((proj, idx) => (
@@ -177,7 +177,7 @@ export const DirectionGrid: React.FC = () => {
 
             <div className="mb-6">
               <span className="text-xs font-bold uppercase tracking-wider text-[#062985]/60 block mb-1">
-                Целевая аудитория и резиденты:
+                Целевая аудитория:
               </span>
               <p className="text-xs sm:text-sm font-medium text-[#062985]">
                 {activeModalDirection.targetAudience}

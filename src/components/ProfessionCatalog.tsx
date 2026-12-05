@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { professionRolesData } from '../data/professionsData';
 import type { ProfessionRole } from '../types';
-import { Search, Briefcase, Check, X, ArrowRight, TrendingUp } from 'lucide-react';
+import { Search, Briefcase, Check, X, ArrowRight } from 'lucide-react';
 import { StickerPill } from './decorations/DecorativeSVGs';
 
 export const ProfessionCatalog: React.FC = () => {
@@ -11,10 +11,10 @@ export const ProfessionCatalog: React.FC = () => {
 
   const categories = [
     { id: 'all', label: 'Все роли' },
-    { id: 'community', label: 'Работа с сообществами' },
-    { id: 'projects', label: 'Проектный офис' },
-    { id: 'infrastructure', label: 'Инфраструктура' },
-    { id: 'media', label: 'Медиа и PR' },
+    { id: 'community', label: 'Госслужба' },
+    { id: 'projects', label: 'НКО' },
+    { id: 'infrastructure', label: 'Отраслевая молодежная политика' },
+    { id: 'media', label: 'Досуг, медиа и творческие индустрии' },
     { id: 'management', label: 'Управление' },
   ];
 
@@ -39,7 +39,7 @@ export const ProfessionCatalog: React.FC = () => {
     >
       <div className="max-w-[1440px] mx-auto px-3 min-[380px]:px-4 sm:px-6 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col items-start mb-10 sm:mb-12 max-w-3xl">
+        <div className="flex flex-col items-start mb-10 sm:mb-12">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <StickerPill text="Каталог ролей" bg="#C4E538" textColor="#062985" rotate="-1deg" />
             <span className="font-hand text-base sm:text-lg text-[#062985] font-bold">
@@ -47,14 +47,14 @@ export const ProfessionCatalog: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="font-display font-extrabold text-2xl min-[380px]:text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight uppercase mb-4 text-[#062985] break-words">
-            Профессии и <br className="hidden sm:inline" />
-            <span className="text-[#062985] underline decoration-[#C4E538] decoration-3 sm:decoration-4">
-              карьерные роли
+          <h2 className="font-display font-extrabold text-[length:clamp(1rem,5.7vw,3.5rem)] sm:text-[length:clamp(1.75rem,4.2vw,3.5rem)] tracking-tight leading-snug uppercase mb-5 text-[#062985]">
+            Профессиональное{' '}
+            <span className="inline-block px-2.5 sm:px-4 py-0.5 sm:py-1 -rotate-2 rounded-lg sm:rounded-xl border-2 border-[#062985] bg-[#C4E538] shadow-[3px_3px_0px_#062985]">
+              поле
             </span>
           </h2>
 
-          <p className="font-body text-sm sm:text-base lg:text-lg text-[#062985]/75 leading-relaxed">
+          <p className="max-w-3xl font-body text-sm sm:text-base lg:text-lg text-[#062985]/75 leading-relaxed">
             Исследуй ключевые должности в сфере молодёжной политики Ростовской области.
             Воспользуйся фильтрами или поисковой строкой, чтобы найти подходящую позицию
             и узнать требования, задачи и горизонты развития.
@@ -140,38 +140,9 @@ export const ProfessionCatalog: React.FC = () => {
                   </p>
                 </div>
 
-                <div>
-                  {role.salaryRange && (
-                    <div className="mb-3 pt-3 border-t border-[#062985]/15">
-                      <span className="text-[10px] uppercase font-bold text-[#062985]/60 block">
-                        Ориентир дохода:
-                      </span>
-                      <span className="text-xs font-bold text-[#062985]">
-                        {role.salaryRange}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {role.skills.slice(0, 3).map((skill, idx) => (
-                      <span
-                        key={idx}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-[#062985]/20 text-[#062985]"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                    {role.skills.length > 3 && (
-                      <span className="text-[10px] px-1.5 py-0.5 text-[#062985]/60">
-                        +{role.skills.length - 3}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs font-bold text-[#062985] pt-2 border-t border-[#062985]/15">
-                    <span>Карточка роли</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </div>
+                <div className="flex items-center justify-between text-xs font-bold text-[#062985] pt-2 border-t border-[#062985]/15">
+                  <span>Карточка роли</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
             ))}
@@ -229,56 +200,22 @@ export const ProfessionCatalog: React.FC = () => {
               {selectedRole.title}
             </h3>
 
-            {selectedRole.salaryRange && (
-              <p className="text-xs font-bold text-[#9B49DC] mb-4">
-                Уровень компенсации: {selectedRole.salaryRange}
-              </p>
-            )}
-
             <p className="text-sm text-[#062985]/80 leading-relaxed mb-6">
               {selectedRole.description}
             </p>
 
-            <div className="space-y-4 mb-6">
-              <div>
-                <h4 className="font-display font-bold text-xs uppercase text-[#062985] tracking-wider mb-2">
-                  Ежедневные рабочие задачи:
-                </h4>
-                <ul className="space-y-1.5">
-                  {selectedRole.dailyTasks.map((task, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-xs text-[#062985]/90">
-                      <Check className="w-3.5 h-3.5 text-[#C4E538] shrink-0 mt-0.5" />
-                      <span>{task}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="font-display font-bold text-xs uppercase text-[#062985] tracking-wider mb-2">
-                  Необходимые компетенции:
-                </h4>
-                <div className="flex flex-wrap gap-1.5">
-                  {selectedRole.skills.map((skill, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 rounded-lg bg-[#F4FCDC] border border-[#062985]/20 text-xs font-medium text-[#062985]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#E7F8FC] border border-[#51C3DD]">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#062985] mb-1">
-                  <TrendingUp className="w-4 h-4 text-[#062985]" />
-                  <span>Перспективы карьерного движения:</span>
-                </div>
-                <p className="text-xs text-[#062985]/90">
-                  {selectedRole.prospects}
-                </p>
-              </div>
+            <div className="mb-6">
+              <h4 className="font-display font-bold text-xs uppercase text-[#062985] tracking-wider mb-2">
+                Ежедневные рабочие задачи:
+              </h4>
+              <ul className="space-y-1.5">
+                {selectedRole.dailyTasks.map((task, idx) => (
+                  <li key={idx} className="flex items-start gap-2 text-xs text-[#062985]/90">
+                    <Check className="w-3.5 h-3.5 text-[#C4E538] shrink-0 mt-0.5" />
+                    <span>{task}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="flex justify-end pt-4 border-t border-[#062985]/15">

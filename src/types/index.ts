@@ -9,7 +9,6 @@ export interface CareerStage {
   fullDetails: string;
   keyTasks: string[];
   competencies: string[];
-  learningPlatforms: { name: string; url?: string }[];
   nextTransitions: string[];
 }
 
@@ -32,23 +31,10 @@ export interface ProfessionRole {
   category: string;
   categoryLabel: string;
   level: string;
-  salaryRange?: string;
   description: string;
   dailyTasks: string[];
   skills: string[];
   careerPathStageId: string;
-  prospects: string;
-}
-
-export interface SkillItem {
-  id: string;
-  name: string;
-  type: 'soft' | 'hard';
-  category: string;
-  description: string;
-  relevance: string;
-  level: 'Базовый' | 'Продвинутый' | 'Экспертный';
-  howToDevelop: string;
 }
 
 export interface SuccessStory {

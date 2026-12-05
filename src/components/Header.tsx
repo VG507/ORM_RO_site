@@ -45,7 +45,6 @@ export const Header: React.FC = () => {
     { label: 'Маршрут', href: '#route' },
     { label: 'Направления', href: '#directions' },
     { label: 'Роли и профессии', href: '#professions' },
-    { label: 'Навыки', href: '#skills' },
     { label: 'Истории', href: '#stories' },
     { label: 'Тест выбора', href: '#selector' },
     { label: 'Возможности', href: '#opportunities' },
@@ -75,7 +74,7 @@ export const Header: React.FC = () => {
           : 'bg-[#062985]/80 backdrop-blur-sm lg:bg-transparent py-3 sm:py-5'
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-12 flex items-center justify-between">
+      <div className="max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-12 xl:px-8 flex items-center justify-between xl:gap-5">
         {/* Brand Logo */}
         <a
           href="#"
@@ -83,13 +82,13 @@ export const Header: React.FC = () => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="group flex items-center gap-2 sm:gap-3 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C4E538]"
+          className="group flex items-center gap-2 sm:gap-3 xl:shrink-0 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C4E538]"
           aria-label="Карьерный маршрут: молодёжная сфера — Главная"
         >
           <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#C4E538] flex items-center justify-center text-[#062985] font-black font-condensed text-xl sm:text-2xl shadow-[2px_2px_0px_#FFFFFF] transition-transform group-hover:rotate-6 shrink-0">
             <HashSymbol size={22} color="#062985" />
           </div>
-          <div className="flex flex-col">
+          <div className="flex flex-col xl:w-44">
             <span className="font-display font-extrabold text-sm sm:text-lg lg:text-xl tracking-tight leading-tight text-white group-hover:text-[#C4E538] transition-colors">
               КАРЬЕРНЫЙ МАРШРУТ
             </span>
@@ -101,7 +100,7 @@ export const Header: React.FC = () => {
 
         {/* Desktop Navigation */}
         <nav
-          className="hidden xl:flex items-center gap-5 2xl:gap-6"
+          className="hidden xl:flex flex-1 items-center justify-between gap-2 2xl:gap-3"
           aria-label="Основная навигация"
         >
           {navLinks.map((link) => (
@@ -109,7 +108,7 @@ export const Header: React.FC = () => {
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="text-xs font-semibold text-white/90 hover:text-[#C4E538] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#C4E538] hover:after:w-full after:transition-all"
+              className="text-center text-balance text-sm 2xl:text-base leading-tight font-semibold text-white/90 hover:text-[#C4E538] transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#C4E538] hover:after:w-full after:transition-all"
             >
               {link.label}
             </a>
@@ -117,11 +116,11 @@ export const Header: React.FC = () => {
         </nav>
 
         {/* Action Button & Mobile Menu Toggle */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 xl:shrink-0">
           <a
             href="#route"
             onClick={(e) => handleLinkClick(e, '#route')}
-            className="hidden md:inline-flex items-center gap-2 bg-[#C4E538] hover:bg-[#D9FB5F] text-[#062985] font-display font-bold text-[11px] sm:text-xs uppercase px-4 sm:px-5 py-2.5 rounded-full border-2 border-[#062985] shadow-[2px_2px_0px_#FFFFFF] transition-all"
+            className="hidden md:inline-flex items-center gap-2 xl:whitespace-nowrap bg-[#C4E538] hover:bg-[#D9FB5F] text-[#062985] font-display font-bold text-[11px] sm:text-xs uppercase px-4 sm:px-5 xl:px-4 py-2.5 rounded-full border-2 border-[#062985] shadow-[2px_2px_0px_#FFFFFF] transition-all"
           >
             <span>Начать маршрут</span>
             <ArrowUpRight className="w-3.5 h-3.5" />

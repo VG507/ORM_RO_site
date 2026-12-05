@@ -7,7 +7,6 @@ import { AboutSection } from './components/AboutSection';
 import { CareerRoute } from './components/CareerRoute';
 import { DirectionGrid } from './components/DirectionGrid';
 import { ProfessionCatalog } from './components/ProfessionCatalog';
-import { SkillsSection } from './components/SkillsSection';
 import { SuccessStories } from './components/SuccessStories';
 import { CareerSelector } from './components/CareerSelector';
 import { OpportunitiesSection } from './components/OpportunitiesSection';
@@ -42,7 +41,6 @@ export const App: React.FC = () => {
         <ProfessionCatalog />
 
         {/* 8. Skills & Professional Growth */}
-        <SkillsSection />
 
         {/* 9. Success Stories & Case Studies */}
         <SuccessStories />

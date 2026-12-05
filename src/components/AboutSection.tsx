@@ -1,12 +1,12 @@
 import React from 'react';
-import { Target, Users, Zap, CheckCircle2 } from 'lucide-react';
+import { Target, Users, Zap } from 'lucide-react';
 import { StickerPill, SignatureWaveLime } from './decorations/DecorativeSVGs';
 
 export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative py-16 sm:py-20 lg:py-32 bg-[#F4F6FB] text-[#062985] overflow-hidden"
+      className="relative pt-16 pb-12 sm:pt-20 sm:pb-16 lg:pt-32 lg:pb-28 bg-[#F4F6FB] text-[#062985] overflow-hidden"
     >
       {/* Decorative Subtle Background Line */}
       <div className="absolute top-0 right-0 w-96 opacity-30 pointer-events-none">
@@ -96,25 +96,6 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Practical Stats List */}
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <li className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#062985]">
-                <CheckCircle2 className="w-4 h-4 text-[#9B49DC] shrink-0" />
-                <span>Официальный статус и программы поддержки специалистов</span>
-              </li>
-              <li className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#062985]">
-                <CheckCircle2 className="w-4 h-4 text-[#9B49DC] shrink-0" />
-                <span>Грантовые фонды Росмолодёжи до 1.5 млн рублей</span>
-              </li>
-              <li className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#062985]">
-                <CheckCircle2 className="w-4 h-4 text-[#9B49DC] shrink-0" />
-                <span>Участие в окружных форумах и стажировках</span>
-              </li>
-              <li className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#062985]">
-                <CheckCircle2 className="w-4 h-4 text-[#9B49DC] shrink-0" />
-                <span>Включение в кадровый резерв лидеров Дона</span>
-              </li>
-            </ul>
           </div>
 
           {/* Right Column: Photo */}

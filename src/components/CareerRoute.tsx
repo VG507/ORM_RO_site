@@ -4,16 +4,11 @@ import type { CareerStage } from '../types';
 import {
   Check,
   ChevronRight,
-  BookOpen,
   ArrowRight,
   Sparkles,
   Layers,
-  GraduationCap,
 } from 'lucide-react';
-import {
-  StickerPill,
-  RouteConnectorSVG,
-} from './decorations/DecorativeSVGs';
+import { StickerPill } from './decorations/DecorativeSVGs';
 
 export const CareerRoute: React.FC = () => {
   const [selectedStageId, setSelectedStageId] = useState<string>(careerStages[0].id);
@@ -73,14 +68,9 @@ export const CareerRoute: React.FC = () => {
           </p>
         </div>
 
-        {/* Desktop Interactive Route Steps (Horizontal Connected Flow) */}
-        <div className="relative mb-8 sm:mb-12">
-          {/* Subtle curved connecting line behind cards */}
-          <div className="hidden lg:block absolute top-1/2 left-0 right-0 -translate-y-1/2 z-0 opacity-40">
-            <RouteConnectorSVG />
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-4 relative z-10">
+        {/* Interactive Route Steps */}
+        <div className="mb-8 sm:mb-12">
+          <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 sm:gap-4 lg:grid-cols-5 lg:gap-5">
             {careerStages.map((stage) => {
               const isSelected = stage.id === selectedStageId;
               const colorClasses = getColorClasses(stage.colorScheme, isSelected);
@@ -90,7 +80,7 @@ export const CareerRoute: React.FC = () => {
                   key={stage.id}
                   type="button"
                   onClick={() => setSelectedStageId(stage.id)}
-                  className={`text-left p-3 min-[380px]:p-4 sm:p-5 rounded-2xl border-2 sm:border-3 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[140px] min-[380px]:min-h-[160px] sm:min-h-[190px] relative ${colorClasses} ${
+                  className={`@container col-span-2 max-sm:last:col-start-2 sm:max-lg:nth-last-[2]:col-start-2 lg:col-span-1 min-w-0 text-left p-3 min-[380px]:p-4 sm:p-5 lg:px-4 xl:px-5 rounded-2xl border-2 sm:border-3 transition-all duration-200 cursor-pointer flex flex-col gap-2 sm:gap-3 relative ${colorClasses} ${
                     isSelected ? 'scale-[1.02] sm:scale-[1.03] z-20' : 'hover:-translate-y-1'
                   }`}
                   aria-pressed={isSelected}
@@ -98,28 +88,17 @@ export const CareerRoute: React.FC = () => {
                 >
                   {/* Step Number & Badge */}
                   <div>
-                    <div className="flex items-center justify-between mb-1.5 sm:mb-2">
-                      <span className="font-condensed font-black text-xl min-[380px]:text-2xl sm:text-3xl tracking-tight">
-                        {stage.stepNumber}
-                      </span>
-                      {isSelected && (
-                        <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-current animate-ping" />
-                      )}
-                    </div>
-                    <span className="text-[9px] min-[380px]:text-[10px] font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-md bg-black/10 inline-block mb-1.5 sm:mb-2 line-clamp-1">
+                    <span className="block mb-1.5 sm:mb-2 font-condensed font-black text-xl min-[380px]:text-2xl sm:text-3xl tracking-tight">
+                      {stage.stepNumber}
+                    </span>
+                    <span className="text-[10px] min-[380px]:text-[11px] font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-md bg-black/10 inline-block">
                       {stage.badge}
                     </span>
                   </div>
 
-                  {/* Title and subtitle */}
-                  <div>
-                    <h3 className="font-display font-bold text-[11px] min-[380px]:text-xs sm:text-sm leading-snug line-clamp-2">
-                      {stage.title}
-                    </h3>
-                    <p className="text-[10px] min-[380px]:text-[11px] opacity-80 line-clamp-1 mt-0.5 sm:mt-1 font-medium">
-                      {stage.subtitle}
-                    </p>
-                  </div>
+                  <h3 className="font-body font-extrabold text-[length:clamp(0.875rem,9.5cqi,1.25rem)] leading-tight break-words">
+                    {stage.title}
+                  </h3>
                 </button>
               );
             })}
@@ -163,10 +142,9 @@ export const CareerRoute: React.FC = () => {
             </div>
           </div>
 
-          {/* Dossier Content Grid: 3 Columns */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
             {/* Description & Tasks */}
-            <div className="md:col-span-5 flex flex-col gap-6">
+            <div className="flex flex-col gap-6">
               <div>
                 <h4 className="font-display font-bold text-xs uppercase text-[#C4E538] tracking-widest mb-2 flex items-center gap-2">
                   <Sparkles className="w-4 h-4" />
@@ -199,7 +177,7 @@ export const CareerRoute: React.FC = () => {
             </div>
 
             {/* Competencies */}
-            <div className="md:col-span-4 flex flex-col gap-6">
+            <div className="flex flex-col gap-6">
               <div>
                 <h4 className="font-display font-bold text-xs uppercase text-[#C4E538] tracking-widest mb-3 flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#C4E538]" />
@@ -229,44 +207,6 @@ export const CareerRoute: React.FC = () => {
                     </div>
                   ))}
                 </div>
-              </div>
-            </div>
-
-            {/* Learning Platforms & Resources */}
-            <div className="md:col-span-3 flex flex-col justify-between p-5 rounded-2xl bg-white/5 border border-white/10">
-              <div>
-                <h4 className="font-display font-bold text-xs uppercase text-[#C4E538] tracking-widest mb-3 flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4" />
-                  Где учиться
-                </h4>
-                <ul className="space-y-2">
-                  {selectedStage.learningPlatforms.map((platform, idx) => (
-                    <li key={idx} className="text-xs">
-                      {platform.url ? (
-                        <a
-                          href={platform.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 text-[#51C3DD] hover:text-[#C4E538] underline transition-colors"
-                        >
-                          <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                          <span>{platform.name}</span>
-                        </a>
-                      ) : (
-                        <span className="flex items-center gap-1.5 text-white/80">
-                          <BookOpen className="w-3.5 h-3.5 text-white/40 shrink-0" />
-                          <span>{platform.name}</span>
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/10">
-                <p className="text-[11px] text-white/60 font-hand">
-                  *Обучение доступно бесплатно для участников молодёжных программ Ростовской области.
-                </p>
               </div>
             </div>
           </div>
