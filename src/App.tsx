@@ -13,12 +13,14 @@ import { OpportunitiesSection } from './components/OpportunitiesSection';
 import { FAQSection } from './components/FAQSection';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
+import { GuidingStar } from './components/star/GuidingStar';
 
 export const App: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F6FB] text-[#062985] selection:bg-[#C4E538] selection:text-[#062985] overflow-x-hidden w-full relative">
       {/* 1. Header with sticky & scroll states */}
       <Header />
+      <GuidingStar />
 
       <main className="flex-grow">
         {/* 2. Hero Section */}

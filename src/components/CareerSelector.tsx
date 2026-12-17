@@ -126,6 +126,7 @@ export const CareerSelector: React.FC = () => {
                       key={option.id}
                       type="button"
                       onClick={() => handleSelectOption(option)}
+                      aria-pressed={isSelected}
                       className={`w-full text-left p-3.5 min-[380px]:p-4 sm:p-5 rounded-xl sm:rounded-2xl border-2 sm:border-3 transition-all flex items-start justify-between gap-3 sm:gap-4 cursor-pointer ${
                         isSelected
                           ? 'bg-[#C4E538] text-[#062985] border-[#062985] shadow-[3px_3px_0px_#062985] sm:shadow-[4px_4px_0px_#062985] scale-[1.01]'

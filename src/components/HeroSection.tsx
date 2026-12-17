@@ -53,9 +53,6 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Floating Sparks */}
-      <div className="absolute top-28 left-4 sm:left-20 pointer-events-none">
-        <SparkStar size={28} color="#C4E538" className="animate-pulse" />
-      </div>
       <div className="absolute bottom-20 right-1/4 pointer-events-none hidden sm:block">
         <DiamondSpark size={24} color="#51C3DD" />
       </div>
@@ -83,8 +80,9 @@ export const HeroSection: React.FC = () => {
             {/* Giant Display Headline */}
             <h1 className="font-display font-black text-[length:min(1.875rem,11.5cqi)] min-[380px]:text-[length:min(2.25rem,11.5cqi)] sm:text-[length:min(3.75rem,11.5cqi)] md:text-[length:min(4.5rem,11.5cqi)] xl:text-[length:min(6rem,11.5cqi)] tracking-tight leading-[0.98] sm:leading-[0.95] text-white uppercase mb-3 sm:mb-4 whitespace-nowrap">
               КАРЬЕРНЫЙ <br />
-              <span className="text-[#C4E538]">
+              <span className="relative inline-block text-[#C4E538]">
                 МАРШРУТ
+                <span className="star-origin star-fallback" aria-hidden="true" />
               </span>
             </h1>
 

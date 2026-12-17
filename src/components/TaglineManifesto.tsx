@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { SparkStar, StickerPill } from './decorations/DecorativeSVGs';
+import { StickerPill } from './decorations/DecorativeSVGs';
 
 export const TaglineManifesto: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -65,14 +65,12 @@ export const TaglineManifesto: React.FC = () => {
   return (
     <section
       ref={sectionRef}
+      id="manifesto"
       className="relative py-24 sm:py-32 lg:py-40 bg-[#062985] text-white overflow-hidden border-t-3 border-b-3 border-[#C4E538]"
       aria-label="Манифест молодёжной политики Ростовской области"
     >
-      {/* Background Subtle Grid & Floating Spark */}
+      {/* Background grid */}
       <div className="absolute inset-0 bg-grid-pattern-dark pointer-events-none opacity-25" />
-      <div className="absolute -top-6 right-12 pointer-events-none">
-        <SparkStar size={42} color="#C4E538" className="animate-spin" />
-      </div>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         {/* Top Eyebrow Tag */}

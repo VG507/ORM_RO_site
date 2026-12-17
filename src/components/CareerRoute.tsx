@@ -148,7 +148,7 @@ export const CareerRoute: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
+          <div data-route-details className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
             {/* Description & Tasks */}
             <div className="flex flex-col gap-6">
               <div>

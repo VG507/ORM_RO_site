@@ -68,6 +68,7 @@ export const DirectionGrid: React.FC = () => {
               <div
                 key={item.id}
                 onClick={() => setActiveModalDirection(item)}
+                data-star-color={item.colorScheme}
                 className={`group p-5 min-[380px]:p-6 sm:p-8 rounded-2xl sm:rounded-3xl transition-all duration-200 cursor-pointer flex flex-col justify-between hover:-translate-y-1 ${cardClasses} ${colSpan}`}
                 role="button"
                 tabIndex={0}
