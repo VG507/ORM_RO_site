@@ -7,11 +7,16 @@ export interface CareerStage {
   colorScheme: 'navy' | 'lime' | 'cyan' | 'purple';
   description: string;
   fullDetails?: string;
-  qualification?: { functionCode: string; level: number };
+  qualification?: { functionCode?: string; level: number };
+  qualificationProfiles?: {
+    title: string;
+    generalFunction: string;
+    taskCodes: string[];
+  }[];
   requirements?: string[];
   keyTasks: string[];
-  competencies: string[];
-  nextTransitions: string[];
+  competencies?: string[];
+  nextTransitions?: string[];
 }
 
 export interface Direction {

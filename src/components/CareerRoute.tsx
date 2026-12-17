@@ -116,7 +116,7 @@ export const CareerRoute: React.FC = () => {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <span className="px-2.5 sm:px-3 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-[#9B49DC] text-white uppercase tracking-wider">
-                    {selectedStage.qualification ? 'Код обобщённой трудовой функции ' + selectedStage.qualification.functionCode : selectedStage.badge}
+                    {selectedStage.qualification?.functionCode ? 'Код обобщённой трудовой функции ' + selectedStage.qualification.functionCode : selectedStage.badge}
                   </span>
                   {selectedStage.qualification ? (
                     <span className="text-xs sm:text-sm font-semibold text-[#C4E538]">
@@ -198,36 +198,62 @@ export const CareerRoute: React.FC = () => {
                   </div>
                 </div>
               )}
-              <div>
-                <h4 className="font-display font-bold text-xs uppercase text-[#C4E538] tracking-widest mb-3 flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#C4E538]" />
-                  Необходимые компетенции
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {selectedStage.competencies.map((comp, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white border border-white/15 transition-colors"
-                    >
-                      {comp}
-                    </span>
-                  ))}
+              {selectedStage.qualificationProfiles && (
+                <div>
+                  <h4 className="font-display font-bold text-xs uppercase text-[#C4E538] tracking-widest mb-3">
+                    Должности и трудовые функции
+                  </h4>
+                  <div className="space-y-3">
+                    {selectedStage.qualificationProfiles.map(profile => (
+                      <div key={profile.title} className="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <h5 className="text-sm sm:text-base font-bold text-white">{profile.title}</h5>
+                        <p className="mt-2 text-xs font-semibold text-[#51C3DD]">Обобщённая трудовая функция</p>
+                        <p className="mt-1 text-sm leading-relaxed text-white/90">{profile.generalFunction}</p>
+                        <p className="mt-3 mb-1.5 text-xs font-semibold text-[#51C3DD]">Коды трудовых функций</p>
+                        <ul className="flex flex-wrap gap-2">
+                          {profile.taskCodes.map(code => (
+                            <li key={code} className="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold">{code}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
+              {selectedStage.competencies && (
+                <div>
+                  <h4 className="font-display font-bold text-xs uppercase text-[#C4E538] tracking-widest mb-3 flex items-center gap-2">
+                    <Check className="w-4 h-4 text-[#C4E538]" />
+                    Необходимые компетенции
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedStage.competencies.map((comp, idx) => (
+                      <span
+                        key={idx}
+                        className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white border border-white/15 transition-colors"
+                      >
+                        {comp}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                <span className="font-display font-bold text-xs text-[#51C3DD] uppercase tracking-wider block mb-1">
-                  Следующий шаг развития:
-                </span>
-                <div className="space-y-1.5 mt-2">
-                  {selectedStage.nextTransitions.map((next, idx) => (
-                    <div key={idx} className="flex items-center gap-2 text-xs text-white/90 font-medium">
-                      <ChevronRight className="w-3.5 h-3.5 text-[#C4E538]" />
-                      <span>{next}</span>
-                    </div>
-                  ))}
+              {selectedStage.nextTransitions && (
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <span className="font-display font-bold text-xs text-[#51C3DD] uppercase tracking-wider block mb-1">
+                    Следующий шаг развития:
+                  </span>
+                  <div className="space-y-1.5 mt-2">
+                    {selectedStage.nextTransitions.map((next, idx) => (
+                      <div key={idx} className="flex items-center gap-2 text-xs text-white/90 font-medium">
+                        <ChevronRight className="w-3.5 h-3.5 text-[#C4E538]" />
+                        <span>{next}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
