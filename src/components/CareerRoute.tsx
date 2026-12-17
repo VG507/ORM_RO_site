@@ -116,11 +116,17 @@ export const CareerRoute: React.FC = () => {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <span className="px-2.5 sm:px-3 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-[#9B49DC] text-white uppercase tracking-wider">
-                    {selectedStage.badge}
+                    {selectedStage.qualification ? 'Код обобщённой трудовой функции ' + selectedStage.qualification.functionCode : selectedStage.badge}
                   </span>
-                  <span className="font-hand text-[#C4E538] font-bold text-sm sm:text-base">
-                    / ступень карьеры
-                  </span>
+                  {selectedStage.qualification ? (
+                    <span className="text-xs sm:text-sm font-semibold text-[#C4E538]">
+                      {selectedStage.qualification.level}-й уровень квалификации
+                    </span>
+                  ) : (
+                    <span className="font-hand text-[#C4E538] font-bold text-sm sm:text-base">
+                      / ступень карьеры
+                    </span>
+                  )}
                 </div>
                 <h3 className="font-display font-black text-xl sm:text-3xl lg:text-4xl text-white break-words">
                   {selectedStage.title}
@@ -153,9 +159,11 @@ export const CareerRoute: React.FC = () => {
                 <p className="text-sm sm:text-base text-white/90 leading-relaxed">
                   {selectedStage.description}
                 </p>
-                <p className="text-xs text-white/70 mt-2 leading-relaxed">
-                  {selectedStage.fullDetails}
-                </p>
+                {selectedStage.fullDetails && (
+                  <p className="text-xs text-white/70 mt-2 leading-relaxed">
+                    {selectedStage.fullDetails}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -176,8 +184,20 @@ export const CareerRoute: React.FC = () => {
               </div>
             </div>
 
-            {/* Competencies */}
+            {/* Requirements, competencies and development */}
             <div className="flex flex-col gap-6">
+              {selectedStage.requirements && (
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <h4 className="font-display font-bold text-xs uppercase text-[#51C3DD] tracking-wider mb-3">
+                    Образование и требования
+                  </h4>
+                  <div className="space-y-2 text-sm leading-relaxed text-white/90">
+                    {selectedStage.requirements.map(requirement => (
+                      <p key={requirement}>{requirement}</p>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div>
                 <h4 className="font-display font-bold text-xs uppercase text-[#C4E538] tracking-widest mb-3 flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#C4E538]" />

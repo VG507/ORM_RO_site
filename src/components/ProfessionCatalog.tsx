@@ -1,11 +1,12 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useRef } from 'react';
 import { professionRolesData } from '../data/professionsData';
 import type { ProfessionRole } from '../types';
-import { Search, Briefcase, Check, X, ArrowRight } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Check, X, ArrowRight } from 'lucide-react';
 import { StickerPill } from './decorations/DecorativeSVGs';
 
 export const ProfessionCatalog: React.FC = () => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const strip = useRef<HTMLDivElement>(null);
+  const [showAllRoles, setShowAllRoles] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedRole, setSelectedRole] = useState<ProfessionRole | null>(null);
 
@@ -15,22 +16,29 @@ export const ProfessionCatalog: React.FC = () => {
     { id: 'projects', label: 'НКО' },
     { id: 'infrastructure', label: 'Отраслевая молодежная политика' },
     { id: 'media', label: 'Досуг, медиа и творческие индустрии' },
-    { id: 'management', label: 'Управление' },
+    { id: 'education', label: 'Образование' },
   ];
 
-  const filteredRoles = useMemo(() => {
-    return professionRolesData.filter((role) => {
-      const matchesCategory =
-        selectedCategory === 'all' || role.category === selectedCategory;
-      const query = searchQuery.toLowerCase().trim();
-      const matchesSearch =
-        !query ||
-        role.title.toLowerCase().includes(query) ||
-        role.description.toLowerCase().includes(query) ||
-        role.skills.some((s) => s.toLowerCase().includes(query));
-      return matchesCategory && matchesSearch;
-    });
-  }, [searchQuery, selectedCategory]);
+  const filteredRoles = professionRolesData.filter(
+    role => role.category !== 'management' && (selectedCategory === 'all' || role.category === selectedCategory)
+  );
+
+  function selectCategory(index: number) {
+    const next = (index + categories.length) % categories.length;
+    if (next !== activeIndex) setShowAllRoles(false);
+    setSelectedCategory(categories[next].id);
+    const row = strip.current;
+    const button = row?.children[next];
+    if (row && button) {
+      const item = button.getBoundingClientRect();
+      const bounds = row.getBoundingClientRect();
+      if (item.left < bounds.left || item.right > bounds.right) {
+        row.scrollBy({ left: item.left < bounds.left ? item.left - bounds.left : item.right - bounds.right });
+      }
+    }
+  }
+
+  const activeIndex = categories.findIndex(category => category.id === selectedCategory);
 
   return (
     <section
@@ -56,21 +64,22 @@ export const ProfessionCatalog: React.FC = () => {
 
           <p className="max-w-3xl font-body text-sm sm:text-base lg:text-lg text-[#062985]/75 leading-relaxed">
             Исследуй ключевые должности в сфере молодёжной политики Ростовской области.
-            Воспользуйся фильтрами или поисковой строкой, чтобы найти подходящую позицию
-            и узнать требования, задачи и горизонты развития.
+            Выбери направление, чтобы узнать, чем занимаются специалисты и какие задачи они решают каждый день.
           </p>
         </div>
 
-        {/* Controls: Search and Filter Tabs */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 mb-8 sm:mb-10">
-          {/* Category Tabs (Smooth touch scrolling on mobile) */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 scrollbar-none -mx-3 px-3 sm:mx-0 sm:px-0">
-            {categories.map((cat) => (
+        <div className="role-filters mb-8 sm:mb-10" role="group" aria-label="Фильтр по направлению">
+          <button type="button" className="filter-arrow" aria-label="Предыдущая категория" onClick={() => selectCategory(activeIndex - 1)}>
+            <ChevronLeft size={20} />
+          </button>
+          <div className="role-strip" ref={strip}>
+            {categories.map((cat, index) => (
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all border-2 shrink-0 ${
+                aria-pressed={selectedCategory === cat.id}
+                onClick={() => selectCategory(index)}
+                className={`px-3.5 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider text-balance transition-colors border-2 shrink-0 ${
                   selectedCategory === cat.id
                     ? 'bg-[#062985] text-white border-[#062985] shadow-[2px_2px_0px_#C4E538]'
                     : 'bg-[#F4F6FB] text-[#062985] border-transparent hover:border-[#062985]/30'
@@ -81,90 +90,78 @@ export const ProfessionCatalog: React.FC = () => {
             ))}
           </div>
 
-          {/* Search Input */}
-          <div className="relative w-full md:w-auto min-w-0 md:min-w-[340px]">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#062985]/50" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Поиск по названию или навыкам..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-full bg-[#F4F6FB] border-2 border-[#062985]/20 focus:border-[#062985] text-xs sm:text-sm text-[#062985] placeholder-[#062985]/50 outline-none transition-all shadow-sm"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#062985]/50 hover:text-[#062985]"
-                aria-label="Очистить поиск"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
+          <button type="button" className="filter-arrow" aria-label="Следующая категория" onClick={() => selectCategory(activeIndex + 1)}>
+            <ChevronRight size={20} />
+          </button>
         </div>
 
         {/* Roles Grid */}
-        {filteredRoles.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredRoles.map((role) => (
-              <div
-                key={role.id}
-                onClick={() => setSelectedRole(role)}
-                className="group bg-[#F4F6FB] p-6 rounded-3xl border-2 border-[#062985] shadow-[4px_4px_0px_#062985] hover:shadow-[2px_2px_0px_#062985] hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer flex flex-col justify-between"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedRole(role);
-                  }
-                }}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#062985] text-white">
-                      {role.categoryLabel}
-                    </span>
+        <div
+          id="profession-roles"
+          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6${selectedCategory === 'all' && !showAllRoles
+            ? ' max-md:[&>*:nth-child(n+2)]:hidden md:max-lg:[&>*:nth-child(n+3)]:hidden lg:[&>*:nth-child(n+5)]:hidden'
+            : ''}`}
+        >
+          {filteredRoles.map((role) => (
+            <div
+              key={role.id}
+              onClick={() => setSelectedRole(role)}
+              className="group bg-[#F4F6FB] p-6 rounded-3xl border-2 border-[#062985] shadow-[4px_4px_0px_#062985] hover:shadow-[2px_2px_0px_#062985] hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer flex flex-col justify-between"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedRole(role);
+                }
+              }}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#062985] text-white">
+                    {role.categoryLabel}
+                  </span>
+                  {role.level && (
                     <span className="text-[11px] font-condensed font-bold text-[#9B49DC]">
                       {role.level}
                     </span>
-                  </div>
-
-                  <h3 className="font-display font-bold text-base sm:text-lg text-[#062985] leading-snug mb-2 group-hover:text-[#9B49DC] transition-colors">
-                    {role.title}
-                  </h3>
-
-                  <p className="text-xs text-[#062985]/75 leading-relaxed line-clamp-3 mb-4">
-                    {role.description}
-                  </p>
+                  )}
                 </div>
 
-                <div className="flex items-center justify-between text-xs font-bold text-[#062985] pt-2 border-t border-[#062985]/15">
-                  <span>Карточка роли</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
+                <h3 className="font-display font-bold text-base sm:text-lg text-[#062985] leading-snug mb-2 group-hover:text-[#9B49DC] transition-colors">
+                  {role.title}
+                </h3>
+
+                <p className="text-xs text-[#062985]/75 leading-relaxed line-clamp-3 mb-4">
+                  {role.description}
+                </p>
               </div>
-            ))}
-          </div>
-        ) : (
-          <div className="bg-[#F4F6FB] rounded-3xl border-2 border-dashed border-[#062985]/30 p-12 text-center max-w-lg mx-auto">
-            <Briefcase className="w-12 h-12 text-[#062985]/40 mx-auto mb-4" />
-            <h3 className="font-display font-bold text-lg text-[#062985] mb-2">
-              Роли не найдены
-            </h3>
-            <p className="text-xs text-[#062985]/70 mb-6">
-              Попробуйте изменить поисковый запрос или сбросить выбранную категорию.
-            </p>
+
+              <div className="flex items-center justify-between text-xs font-bold text-[#062985] pt-2 border-t border-[#062985]/15">
+                <span>Карточка роли</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {selectedCategory === 'all' && (
+          <div className="mt-8 flex justify-center">
             <button
               type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedCategory('all');
+              aria-expanded={showAllRoles}
+              aria-controls="profession-roles"
+              onClick={event => {
+                const button = event.currentTarget;
+                setShowAllRoles(!showAllRoles);
+                if (showAllRoles) {
+                  requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
+                }
               }}
-              className="bg-[#062985] text-white font-display font-bold text-xs uppercase px-6 py-2.5 rounded-full hover:bg-[#C4E538] hover:text-[#062985] transition-colors"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#062985] bg-[#F4F6FB] px-5 py-2.5 text-sm font-bold transition-colors hover:bg-[#C4E538]"
             >
-              Сбросить фильтры
+              {showAllRoles ? 'Свернуть список' : 'Показать остальные роли'}
+              {showAllRoles ? <ChevronUp size={18} aria-hidden="true" /> : <ChevronDown size={18} aria-hidden="true" />}
             </button>
           </div>
         )}
@@ -191,9 +188,11 @@ export const ProfessionCatalog: React.FC = () => {
               <span className="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase bg-[#062985] text-white">
                 {selectedRole.categoryLabel}
               </span>
-              <span className="font-hand text-[#9B49DC] font-bold text-sm sm:text-base">
-                / уровень: {selectedRole.level}
-              </span>
+              {selectedRole.level && (
+                <span className="font-hand text-[#9B49DC] font-bold text-sm sm:text-base">
+                  / уровень: {selectedRole.level}
+                </span>
+              )}
             </div>
 
             <h3 className="font-display font-black text-xl min-[380px]:text-2xl sm:text-3xl text-[#062985] mb-2 leading-tight break-words pr-8">

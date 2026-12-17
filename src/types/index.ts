@@ -6,7 +6,9 @@ export interface CareerStage {
   badge: string;
   colorScheme: 'navy' | 'lime' | 'cyan' | 'purple';
   description: string;
-  fullDetails: string;
+  fullDetails?: string;
+  qualification?: { functionCode: string; level: number };
+  requirements?: string[];
   keyTasks: string[];
   competencies: string[];
   nextTransitions: string[];
@@ -30,11 +32,11 @@ export interface ProfessionRole {
   title: string;
   category: string;
   categoryLabel: string;
-  level: string;
+  level?: string;
   description: string;
   dailyTasks: string[];
-  skills: string[];
-  careerPathStageId: string;
+  skills?: string[];
+  careerPathStageId?: string;
 }
 
 export interface SuccessStory {
